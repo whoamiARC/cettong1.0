@@ -239,3 +239,8 @@ html.js .reveal.is-visible {
 @media(max-width:540px) {
   .exam-pack { flex-wrap:wrap; gap:.55rem; padding:.85rem 1rem; }
 }
+
+.exam-schedule { display:grid; gap:3px; margin-top:8px; font-size:.8rem; line-height:1.5; font-variant-numeric:tabular-nums; }
+.exam-schedule > div { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.55em; }
+.exam-pack-order { display:grid; justify-items:start; gap:4px; }
+.exam-stock { font-size:.73rem; line-height:1.4; }
