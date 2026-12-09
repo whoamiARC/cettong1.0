@@ -252,3 +252,39 @@ html.js .reveal.is-visible {
 @media(max-width:1000px) { .exam-pack[data-limited] { grid-template-columns:minmax(0,1fr) auto; } .exam-pack[data-limited] .home-appreciation-copy { grid-row:span 2; } .exam-pack-stamp { font-size:clamp(34px,5vw,50px); } .exam-pack[data-limited] .exam-pack-order { justify-self:center; } }
 @media(max-width:540px) { .exam-pack[data-limited] { grid-template-columns:minmax(0,1fr); gap:8px; } .exam-pack[data-limited] .home-appreciation-copy { grid-row:auto; } .exam-pack-stamp { grid-row:1; justify-self:start; margin:2px 0 5px; transform:rotate(-3deg); } .exam-pack[data-limited] .exam-pack-order { justify-self:start; } }
 .exam-pack { --stamp-ink:#5940a1; --stamp-rule:#e0b253; } .dark .exam-pack { --stamp-ink:#f5d889; } .exam-pack[data-limited] { width:min(100%,56rem); }
+
+/* Keep the full homepage introduction and both entry points together on phones. */
+@media (max-width: 767px) {
+  .home-hero { padding-block:clamp(10px,2.5svh,22px) 14px; }
+  .home-hero .home-intro-badge { margin-bottom:8px; padding-block:3px; font-size:.75rem; }
+  .home-hero h1 { margin-bottom:6px; font-size:clamp(1.75rem,min(8.5vw,5.7svh),2.75rem); line-height:1.06; }
+  .home-hero .home-intro-summary { margin-bottom:10px; font-size:clamp(.81rem,3.6vw,1rem); line-height:1.4; }
+  .home-hero .exam-pack { margin-bottom:8px; padding:10px 12px; }
+  .home-hero .exam-pack h2 { margin:.18rem 0; font-size:1.2rem; }
+  .home-hero .exam-pack-order { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+  .home-hero .exam-schedule { margin-top:4px; gap:1px; }
+  .home-hero .home-library-actions { margin-bottom:6px; }
+  .home-hero .home-library-actions a { min-height:44px; padding-block:8px; }
+  .home-hero .home-intro-note { font-size:.75rem; }
+  html.js .home-hero .reveal { opacity:1; transform:none; transition:none; }
+}
+@media (max-width:540px) {
+  .home-hero .exam-pack { display:grid; gap:6px; }
+  .home-hero .exam-pack[data-limited] .exam-pack-order { justify-self:stretch; }
+  .home-hero .exam-pack-stamp { margin:0 0 2px; }
+}
+@media (max-width:767px) and (max-height:600px) {
+  .home-hero { padding-block:8px; }
+  .home-hero .home-intro-badge { margin-bottom:4px; }
+  .home-hero .home-intro-summary { margin-bottom:6px; }
+}
+@media (max-width:767px) and (max-height:530px) {
+  .home-hero h1 { display:flex; justify-content:center; align-items:baseline; flex-wrap:wrap; gap:0 .22em; font-size:clamp(1.22rem,6.6vw,1.65rem); }
+  .home-hero .exam-pack { padding:8px 10px; }
+  .home-hero .exam-pack[data-limited] { grid-template-columns:auto minmax(0,1fr); gap:3px 6px; }
+  .home-hero .exam-pack[data-limited] .home-appreciation-copy { display:contents; }
+  .home-hero .exam-pack[data-limited] :is(h2,p,.exam-schedule,.exam-pack-order) { grid-column:1/-1; }
+  .home-hero .exam-pack[data-limited] .exam-pack-date { grid-area:1/2; font-size:.72rem; }
+  .home-hero .exam-pack-stamp { grid-area:1/1; font-size:30px; }
+  .home-hero .exam-schedule { margin-top:0; }
+}

@@ -72,7 +72,7 @@ export function ExamPackCard({ staticHomepage = false }: { staticHomepage?: bool
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [active, staticHomepage]);
-  if (now === null ? staticHomepage : !active) return null;
+  if (now !== null && !active) return null;
 
   const limited = now !== null && now < examPackEnd;
   const daysToJune = now === null ? 0 : Math.max(0, Math.ceil((nextExamMonth - now) / dayMs));

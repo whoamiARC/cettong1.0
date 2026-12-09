@@ -40,7 +40,7 @@ export default function HomePage() {
   return (
     <div className="animate-fade-in overflow-hidden">
       {/* ============== Hero ============== */}
-      <section className="relative pt-20 md:pt-28 pb-16 md:pb-24">
+      <section className="home-hero relative pt-20 md:pt-28 pb-16 md:pb-24">
         <div
           className="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-indigo-400/30 blur-3xl animate-blob"
           aria-hidden
@@ -58,7 +58,7 @@ export default function HomePage() {
 
         <div className="container mx-auto max-w-6xl px-4 text-center relative">
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-sm font-medium mb-6 shadow-sm">
+            <div className="home-intro-badge inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-sm font-medium mb-6 shadow-sm">
               <Sparkles className="h-4 w-4 text-primary" />
               <span className="text-gradient">无需注册 · 完全免费 · 直接下载</span>
             </div>
@@ -72,7 +72,7 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal delay={2}>
-            <p className="text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10">
+            <p className="home-intro-summary text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10">
               收录 2019-2025 年全部四六级真题
               <br />
               <span className="text-primary font-semibold">试卷 PDF + 答案 + 听力 MP3，点开即下</span>
@@ -82,7 +82,7 @@ export default function HomePage() {
           <ExamPackCard staticHomepage />
 
           <Reveal delay={3}>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center mb-12">
+            <div className="home-library-actions flex flex-col sm:flex-row gap-3 justify-center mb-12">
               <Link
                 href="/library/cet4"
                 className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/30 btn-press transition-all"
@@ -94,7 +94,7 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal delay={4}>
-            <p className="text-sm text-muted">
+            <p className="home-intro-note text-sm text-muted">
               自建开源项目 · 纯静态站 · 部署在 GitHub Pages
             </p>
           </Reveal>
