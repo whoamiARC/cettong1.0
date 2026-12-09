@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Headphones, Download, FileText, BookOpen, Music, Sparkles } from "lucide-react";
+import { ArrowLeft, Headphones, Download, Music } from "lucide-react";
 
 // ─── Types ───────────────────────────────────────────────
 
@@ -205,7 +205,7 @@ function AudioCard({
 
       {/* 播放器 */}
       <div className="px-6 py-5">
-        <audio controls className="w-full" preload="metadata">
+        <audio controls className="w-full" preload="none">
           <source src={audioMp3} type="audio/mpeg" />
         </audio>
       </div>
@@ -250,11 +250,6 @@ function DownloadCard({
   const subtitle = isExam
     ? `${exam.year}年${exam.month}月 · 第${exam.setLabel}套 · 大学英语${levelName}真题`
     : `${exam.year}年${exam.month}月 · 第${exam.setLabel}套 · 大学英语${levelName}解析`;
-  const iconEl = isExam ? (
-    <FileText className="h-6 w-6" />
-  ) : (
-    <BookOpen className="h-6 w-6" />
-  );
 
   return (
     <section

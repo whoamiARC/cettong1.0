@@ -1,5 +1,5 @@
 import { APP_NAME } from "@/lib/const";
-import { Target, Heart, Zap, Coffee } from "lucide-react";
+import { Target, Heart, Zap, Coffee, type LucideIcon } from "lucide-react";
 
 export default function AboutPage() {
   return (
@@ -60,7 +60,7 @@ export default function AboutPage() {
   );
 }
 
-function ValueCard({ icon: Icon, title, desc }: any) {
+function ValueCard({ icon: Icon, title, desc }: { icon: LucideIcon; title: string; desc: string }) {
   return (
     <div className="bg-white dark:bg-slate-800 border border-border rounded-xl p-5">
       <div className="flex items-center gap-3 mb-2">

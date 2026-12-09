@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Heart } from "lucide-react";
 import { useState } from "react";
@@ -26,7 +27,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full glass-strong border-b border-white/40">
       <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 group">
-          <img src="/logo.webp" alt={APP_NAME} className="h-9 w-9 rounded-lg object-contain transition-transform group-hover:scale-110" />
+          <Image src="/logo.webp" width={36} height={36} alt={APP_NAME} className="h-9 w-9 rounded-lg object-contain transition-transform group-hover:scale-110" />
           <span className="text-lg font-bold tracking-tight">{APP_NAME}</span>
         </Link>
 

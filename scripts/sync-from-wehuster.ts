@@ -30,7 +30,7 @@ function get(urlPath: string): Promise<string> {
         res.on("data", (c) => (data += c));
         res.on("end", () => resolve(data));
       }
-    ).on("error", (e) => resolve("")).setTimeout(15000, function(this: any) { this.destroy(); resolve(""); });
+    ).on("error", () => resolve("")).setTimeout(15000, function(this: import("node:http").ClientRequest) { this.destroy(); resolve(""); });
   });
 }
 
@@ -73,7 +73,7 @@ async function downloadFile(urlPath: string, destPath: string): Promise<boolean>
     ).on("error", () => {
       try { fs.unlinkSync(destPath); } catch {}
       resolve(false);
-    }).setTimeout(30000, function(this: any) { this.destroy(); resolve(false); });
+    }).setTimeout(30000, function(this: import("node:http").ClientRequest) { this.destroy(); resolve(false); });
   });
 }
 

@@ -12,10 +12,10 @@ export const dynamic = "force-static";
 
 export default function CET4Page() {
   const exams = getExamsByLevel("cet4");
-  return <ExamList exams={exams} level="cet4" title="英语四级 CET-4" count={exams.length} />;
+  return <ExamList exams={exams} title="英语四级 CET-4" count={exams.length} />;
 }
 
-function ExamList({ exams, level, title, count }: { exams: ExamPaper[]; level: string; title: string; count: number }) {
+function ExamList({ exams, title, count }: { exams: ExamPaper[]; title: string; count: number }) {
   const byYear = groupByYear(exams);
   const years = Array.from(byYear.keys()).sort((a, b) => b - a);
 

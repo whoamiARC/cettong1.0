@@ -11,7 +11,7 @@ export default function TermsPage() {
 
         <h2 className="text-xl font-bold mt-8 mb-3">1. 服务说明</h2>
         <p className="text-muted leading-relaxed">
-          {APP_NAME}（以下简称"本平台"）为英语四六级考生提供完全免费的考试资讯和学习指导内容。
+          {APP_NAME}（以下简称“本平台”）为英语四六级考生提供完全免费的考试资讯和学习指导内容。
           所有内容对所有用户永久开放，<strong>无需注册、无需付费、无广告、无套路</strong>。
         </p>
 

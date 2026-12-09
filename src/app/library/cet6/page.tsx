@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, FileText, Headphones, ChevronRight } from "lucide-react";
-import { getExamsByLevel, groupByYear, type ExamPaper } from "@/lib/library";
+import { getExamsByLevel, groupByYear } from "@/lib/library";
 
 export const metadata: Metadata = {
   title: "六级真题",
