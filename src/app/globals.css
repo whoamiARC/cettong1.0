@@ -244,3 +244,11 @@ html.js .reveal.is-visible {
 .exam-schedule > div { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.55em; }
 .exam-pack-order { display:grid; justify-items:start; gap:4px; }
 .exam-stock { font-size:.73rem; line-height:1.4; }
+
+@font-face { font-family:ExamStamp; src:url("./fonts/exam-stamp.ttf") format("truetype"); font-weight:400; font-display:swap; }
+.exam-pack-stamp { justify-self:center; position:relative; isolation:isolate; display:inline-block; margin:0; white-space:nowrap; font:400 clamp(40px,5.2vw,82px)/1.12 ExamStamp,"Kaiti SC",KaiTi,serif; letter-spacing:-.055em; transform:rotate(-5deg); color:var(--stamp-ink); }
+.exam-pack-stamp::after { content:""; position:absolute; z-index:-1; bottom:-.04em; left:4%; width:83%; height:.12em; background:var(--stamp-rule); clip-path:polygon(0 50%,35% 8%,100% 0,93% 55%,6% 100%); }
+.exam-pack[data-limited] { display:grid; grid-template-columns:minmax(0,1.2fr) auto auto; gap:clamp(12px,2vw,32px); align-items:center; }
+@media(max-width:1000px) { .exam-pack[data-limited] { grid-template-columns:minmax(0,1fr) auto; } .exam-pack[data-limited] .home-appreciation-copy { grid-row:span 2; } .exam-pack-stamp { font-size:clamp(34px,5vw,50px); } .exam-pack[data-limited] .exam-pack-order { justify-self:center; } }
+@media(max-width:540px) { .exam-pack[data-limited] { grid-template-columns:minmax(0,1fr); gap:8px; } .exam-pack[data-limited] .home-appreciation-copy { grid-row:auto; } .exam-pack-stamp { grid-row:1; justify-self:start; margin:2px 0 5px; transform:rotate(-3deg); } .exam-pack[data-limited] .exam-pack-order { justify-self:start; } }
+.exam-pack { --stamp-ink:#5940a1; --stamp-rule:#e0b253; } .dark .exam-pack { --stamp-ink:#f5d889; } .exam-pack[data-limited] { width:min(100%,56rem); }
