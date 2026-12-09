@@ -219,3 +219,23 @@ html.js .reveal.is-visible {
   .animate-fade-in-up { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* A compact companion to the homepage's indigo paper-library buttons. */
+.exam-pack {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  width:min(100%,38rem); margin:0 auto 1.5rem; padding:1rem 1.25rem;
+  text-align:left; color:var(--foreground); background:var(--card);
+  border:1px solid color-mix(in srgb,var(--primary) 32%,var(--card));
+  border-left:4px solid var(--primary); border-radius:1rem;
+  box-shadow:var(--shadow-soft);
+}
+.exam-pack-date { color:var(--primary-hover); font-weight:650; font-size:.8rem; font-variant-numeric:tabular-nums; }
+.dark .exam-pack-date { color:var(--primary); }
+.exam-pack h2 { margin:.25rem 0; font-weight:800; font-size:1.3rem; line-height:1.3; }
+.exam-pack p { color:var(--muted); font-size:.85rem; }
+.exam-pack-flames { margin-inline-start:.25em; white-space:nowrap; }
+.exam-pack-buy { display:inline-flex; align-items:center; justify-content:center; gap:.45em; min-height:44px; padding:0 .9rem; white-space:nowrap; border-radius:.65rem; font-weight:700; font-size:.875rem; color:white; background:#5143bd; }
+.exam-pack-buy:hover { background:#4534a8; }
+@media(max-width:540px) {
+  .exam-pack { flex-wrap:wrap; gap:.55rem; padding:.85rem 1rem; }
+}

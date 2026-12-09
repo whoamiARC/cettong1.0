@@ -1,3 +1,4 @@
+import { ExamPackCard } from "@/components/exam-pack-card";
 import Link from "next/link";
 import {
   BookOpen,
@@ -77,6 +78,8 @@ export default function HomePage() {
               <span className="text-primary font-semibold">试卷 PDF + 答案 + 听力 MP3，点开即下</span>
             </p>
           </Reveal>
+
+          <ExamPackCard staticHomepage />
 
           <Reveal delay={3}>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-12">
