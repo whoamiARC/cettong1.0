@@ -22,15 +22,15 @@ const HIGHLIGHTS = [
 const LEVELS = [
   {
     name: "英语四级 CET-4",
-    desc: "47 套真题试卷 + 答案解析 + 听力音频",
-    items: ["2019-2025 年全部真题", "高清 PDF 可打印", "配套听力 MP3", "详细答案解析"],
+    desc: "47 套真题试卷 + 听力音频",
+    items: ["2019-2025 年全部真题", "高清 PDF 可打印", "配套听力 MP3"],
     color: "indigo",
     count: "47 套",
   },
   {
     name: "英语六级 CET-6",
-    desc: "46 套真题试卷 + 答案解析 + 听力音频",
-    items: ["2019-2025 年全部真题", "高清 PDF 可打印", "配套听力 MP3", "详细答案解析"],
+    desc: "46 套真题试卷 + 听力音频",
+    items: ["2019-2025 年全部真题", "高清 PDF 可打印", "配套听力 MP3"],
     color: "purple",
     count: "46 套",
   },
@@ -75,7 +75,7 @@ export default function HomePage() {
             <p className="home-intro-summary text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10">
               收录 2019-2025 年全部四六级真题
               <br />
-              <span className="text-primary font-semibold">试卷 PDF + 答案 + 听力 MP3，点开即下</span>
+              <span className="text-primary font-semibold">试卷 PDF 与已收录的听力 MP3，点开即下</span>
             </p>
           </Reveal>
 
@@ -132,7 +132,7 @@ export default function HomePage() {
               <h2 className="text-3xl md:text-4xl font-bold mb-3">
                 全部<span className="text-gradient">真题资源</span>
               </h2>
-              <p className="text-muted">历年开源真题收录</p>
+              <p className="text-muted">历年真题收录</p>
             </div>
           </Reveal>
 

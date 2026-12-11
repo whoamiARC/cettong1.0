@@ -5,7 +5,7 @@ import { getExamsByLevel, groupByYear } from "@/lib/library";
 
 export const metadata: Metadata = {
   title: "六级真题",
-  description: "2019-2025 年英语六级真题试卷下载，含答案和听力音频。",
+  description: "2019-2025 年英语六级真题试卷下载，含已收录的听力音频。",
 };
 
 export const dynamic = "force-static";
@@ -24,7 +24,7 @@ export default function CET6Page() {
             <span>历年真题 · 免费下载</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-bold mb-3">英语六级 CET-6</h1>
-          <p className="text-muted text-lg">{exams.length} 套真题 · 含试卷 PDF + 答案 + 听力 MP3</p>
+          <p className="text-muted text-lg">{exams.length} 套真题 · 含试卷 PDF 与已收录的听力</p>
         </div>
 
         <div className="space-y-4">

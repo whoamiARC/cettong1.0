@@ -16,7 +16,6 @@ interface ExamDetailProps {
   level: "cet4" | "cet6";
   levelLabel: string;
   testPdf: string;
-  answerPdf: string;
   audioMp3: string | null;
 }
 
@@ -27,7 +26,7 @@ function downloadName(
   year: number,
   month: number,
   setLabel: string,
-  type: "真题" | "答案解析" | "听力"
+  type: "真题" | "听力"
 ): string {
   const levelName = level === "cet4" ? "CET4" : "CET6";
   const ext = type === "听力" ? "mp3" : "pdf";
@@ -57,16 +56,6 @@ const themes = {
     accent: "bg-blue-500",
     softBg: "bg-blue-50 dark:bg-blue-950/20",
   },
-  amber: {
-    border: "border-amber-200 dark:border-amber-800",
-    bg: "from-amber-50/70 to-orange-50/70 dark:from-amber-950/30 dark:to-orange-950/30",
-    iconBg: "bg-amber-500",
-    iconRing: "ring-amber-200 dark:ring-amber-800",
-    btn: "bg-amber-600 hover:bg-amber-700 focus:ring-amber-400",
-    textGradient: "from-amber-700 to-orange-600 dark:from-amber-400 dark:to-orange-300",
-    accent: "bg-amber-500",
-    softBg: "bg-amber-50 dark:bg-amber-950/20",
-  },
 };
 
 // ─── Main Component ──────────────────────────────────────
@@ -76,14 +65,12 @@ export default function ExamDetail({
   level,
   levelLabel,
   testPdf,
-  answerPdf,
   audioMp3,
 }: ExamDetailProps) {
   const listHref = level === "cet4" ? "/library/cet4" : "/library/cet6";
   const levelName = level === "cet4" ? "四级" : "六级";
 
   const testDlName = downloadName(level, exam.year, exam.month, exam.setLabel, "真题");
-  const answerDlName = downloadName(level, exam.year, exam.month, exam.setLabel, "答案解析");
   const audioDlName = audioMp3
     ? downloadName(level, exam.year, exam.month, exam.setLabel, "听力")
     : null;
@@ -136,7 +123,6 @@ export default function ExamDetail({
 
           {/* ▸ 真题试卷 */}
           <DownloadCard
-            type="exam"
             levelName={levelName}
             exam={exam}
             pdf={testPdf}
@@ -144,18 +130,6 @@ export default function ExamDetail({
             theme={themes.blue}
           />
 
-          {/* ▸ 对称分隔 */}
-          <Divider />
-
-          {/* ▸ 答案解析 */}
-          <DownloadCard
-            type="answer"
-            levelName={levelName}
-            exam={exam}
-            pdf={answerPdf}
-            downloadName={answerDlName}
-            theme={themes.amber}
-          />
         </div>
 
         {/* ── 底部 ── */}
@@ -228,28 +202,23 @@ function AudioCard({
   );
 }
 
-// ─── 真题 / 答案解析 下载卡片 ─────────────────────────────
+// ─── 真题下载卡片 ─────────────────────────────
 
 function DownloadCard({
-  type,
   levelName,
   exam,
   pdf,
   downloadName,
   theme,
 }: {
-  type: "exam" | "answer";
   levelName: string;
   exam: ExamInfo;
   pdf: string;
   downloadName: string;
   theme: (typeof themes)["blue"];
 }) {
-  const isExam = type === "exam";
-  const titleLabel = isExam ? "真题试卷" : "答案解析";
-  const subtitle = isExam
-    ? `${exam.year}年${exam.month}月 · 第${exam.setLabel}套 · 大学英语${levelName}真题`
-    : `${exam.year}年${exam.month}月 · 第${exam.setLabel}套 · 大学英语${levelName}解析`;
+  const titleLabel = "真题试卷";
+  const subtitle = `${exam.year}年${exam.month}月 · 第${exam.setLabel}套 · 大学英语${levelName}真题`;
 
   return (
     <section
@@ -263,7 +232,7 @@ function DownloadCard({
             className={`text-[8rem] md:text-[10rem] font-black opacity-[0.03] dark:opacity-[0.05] tracking-widest`}
             style={{ fontFamily: "serif" }}
           >
-            {isExam ? "EXAM" : "ANSWER"}
+            EXAM
           </span>
         </div>
 
@@ -276,9 +245,7 @@ function DownloadCard({
               drop-shadow-sm
             `}
             style={{
-              textShadow: isExam
-                ? "0 2px 4px rgba(37,99,235,0.12)"
-                : "0 2px 4px rgba(217,119,6,0.12)",
+              textShadow: "0 2px 4px rgba(37,99,235,0.12)",
             }}
           >
             {titleLabel}
@@ -310,7 +277,7 @@ function DownloadCard({
             text-base font-bold
             transition-all shadow-lg active:scale-[0.97]
             hover:shadow-xl
-            ${isExam ? "shadow-blue-200 dark:shadow-blue-900/30" : "shadow-amber-200 dark:shadow-amber-900/30"}
+            shadow-blue-200 dark:shadow-blue-900/30
           `}
         >
           <Download className="h-5 w-5" />
@@ -323,21 +290,5 @@ function DownloadCard({
         </span>
       </div>
     </section>
-  );
-}
-
-// ─── 对称分隔线 ───────────────────────────────────────────
-
-function Divider() {
-  return (
-    <div className="flex items-center justify-center gap-3 py-3 select-none">
-      <div className="h-px flex-1 bg-border" />
-      <div className="flex items-center gap-2">
-        <div className="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600" />
-        <div className="h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-slate-500" />
-        <div className="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600" />
-      </div>
-      <div className="h-px flex-1 bg-border" />
-    </div>
   );
 }

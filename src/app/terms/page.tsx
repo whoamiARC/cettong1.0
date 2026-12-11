@@ -24,14 +24,14 @@ export default function TermsPage() {
           <li>使用脚本、爬虫等自动化工具批量获取内容</li>
         </ul>
 
-        <h2 className="text-xl font-bold mt-8 mb-3">3. 知识产权</h2>
+        <h2 id="copyright" className="text-xl font-bold mt-8 mb-3">3. 知识产权</h2>
         <p className="text-muted leading-relaxed">
           本平台的源代码遵循 <a href="https://opensource.org/licenses/MIT" className="text-primary">MIT 协议</a> 开源，
           欢迎学习、修改、分发。
         </p>
         <p className="text-muted leading-relaxed mt-2">
-          平台内容（包括但不限于文字、图片、UI 设计）受著作权法保护，
-          未经授权不得复制、传播、修改用于商业用途。
+          四六级真题及配套录音的相关权利归全国大学英语四、六级考试委员会及其他相关权利人所有。
+          如需反馈版权问题，请将页面或文件链接、权利证明和联系方式发送至 <a href="mailto:support@cettong.com">support@cettong.com</a>。
         </p>
 
         <h2 className="text-xl font-bold mt-8 mb-3">4. 免责声明</h2>

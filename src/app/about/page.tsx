@@ -15,7 +15,7 @@ export default function AboutPage() {
             <h2 className="text-2xl font-bold mb-4">这是什么</h2>
             <p className="text-muted leading-relaxed">
               {APP_NAME} 是我自建的四六级真题下载站。
-              收录了 2019-2025 年的全部四六级真题，共 93 套试卷，含 PDF 原题、答案解析、听力 MP3。
+              收录了 2019-2025 年的全部四六级真题，共 93 套试卷，含 PDF 原题和已收录的听力 MP3。
             </p>
             <p className="text-muted leading-relaxed mt-4">
               不需要注册、不需要付费、不需要关注公众号。点开链接就能直接下载。
