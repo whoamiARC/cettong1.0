@@ -5,7 +5,7 @@ import { getExamsByLevel, groupByYear, type ExamPaper } from "@/lib/library";
 
 export const metadata: Metadata = {
   title: "四级真题",
-  description: "2019-2025 年英语四级真题试卷下载，含已收录的听力音频。",
+  description: "2019-2025 年英语四级真题试卷下载，含已收录的答案解析和听力音频。",
 };
 
 export const dynamic = "force-static";
@@ -28,7 +28,7 @@ function ExamList({ exams, title, count }: { exams: ExamPaper[]; title: string; 
             <span>历年真题 · 免费下载</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-bold mb-3">{title}</h1>
-          <p className="text-muted text-lg">{count} 套真题 · 含试卷 PDF 与已收录的听力</p>
+          <p className="text-muted text-lg">{count} 套真题 · 含试卷 PDF 与已收录的答案解析、听力</p>
         </div>
 
         <div className="space-y-4">

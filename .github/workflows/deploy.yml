@@ -32,12 +32,13 @@ jobs:
           from pathlib import Path
 
           archive = Path("out/library")
-          if list(archive.glob("cet[46]/*/answer.pdf")):
-              raise SystemExit("Unverified answer PDFs must stay out of the public archive")
           for level in ("cet4", "cet6"):
-              for filename in ("test.pdf", "listening.mp3"):
+              for filename in ("test.pdf", "listening.mp3", "answer.pdf"):
                   if not list((archive / level).glob(f"20??_??_*/{filename}")):
                       raise SystemExit(f"Existing archive missing {level}/{filename}")
+          for answer in archive.glob("cet[46]/*/answer.pdf"):
+              if not answer.with_name("test.pdf").is_file():
+                  raise SystemExit(f"Answer PDF without a matching paper: {answer}")
           PY
 
       - name: Deploy to GitHub Pages

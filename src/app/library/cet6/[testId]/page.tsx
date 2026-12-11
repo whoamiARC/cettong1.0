@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getExamsByLevel, getExam } from "@/lib/library";
@@ -22,6 +23,7 @@ export default async function CET6Detail({ params }: { params: Promise<{ testId:
   if (!exam) notFound();
 
   const base = `/library/cet6/${testId}`;
+  const answerPdf = `${base}/answer.pdf`;
 
   return (
     <ExamDetail
@@ -29,6 +31,7 @@ export default async function CET6Detail({ params }: { params: Promise<{ testId:
       level="cet6"
       levelLabel="英语六级 CET-6"
       testPdf={`${base}/test.pdf`}
+      answerPdf={existsSync(`public${answerPdf}`) ? answerPdf : null}
       audioMp3={exam.hasAudio ? `${base}/listening.mp3` : null}
     />
   );
