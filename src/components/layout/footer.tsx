@@ -42,7 +42,7 @@ export function Footer() {
             <p>© {new Date().getFullYear()} {APP_NAME}. All rights reserved.</p>
             <a href="https://www.ifdian.net/a/iam_ARC" target="_blank" rel="noopener noreferrer" className="text-pink-500 hover:text-pink-600 transition-colors">❤️ 爱发电支持作者</a>
           </div>
-          <p>四六级真题及配套录音的相关权利归全国大学英语四、六级考试委员会及其他相关权利人所有。 <Link href="/terms#copyright" className="underline">版权联系</Link></p>
+          <p>四六级真题及配套录音的相关权利归全国大学英语四、六级考试委员会及其他相关权利人所有。</p>
         </div>
       </div>
     </footer>
