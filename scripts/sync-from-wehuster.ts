@@ -124,7 +124,6 @@ async function main() {
   console.log("📥 开始下载文件...\n");
   let pdfCount = 0;
   let mp3Count = 0;
-  let ansCount = 0;
 
   for (const exam of allExams) {
     const { level, id } = exam;
@@ -141,11 +140,6 @@ async function main() {
     const mp3Ok = await downloadFile(`/static/${level}/${id}.mp3`, path.join(destDir, "listening.mp3"));
     if (mp3Ok) { mp3Count++; exam.hasAudio = true; }
 
-    // 下载答案 PDF
-    if (exam.hasAns) {
-      const ansOk = await downloadFile(`/static/${level}/${id}_ans.pdf`, path.join(destDir, "answer.pdf"));
-      if (ansOk) ansCount++;
-    }
   }
 
   // 生成 library.ts 数据文件
@@ -157,7 +151,6 @@ async function main() {
 
   console.log(`\n✅ 完成！`);
   console.log(`   试卷 PDF: ${pdfCount}/${allExams.length}`);
-  console.log(`   答案 PDF: ${ansCount}`);
   console.log(`   听力 MP3: ${mp3Count}`);
 
   // 输出数据文件内容（复制到 src/lib/library.ts 的 RAW 数组中）

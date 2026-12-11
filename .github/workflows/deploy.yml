@@ -26,29 +26,18 @@ jobs:
       - name: Build static site
         run: npm run build
 
-      - name: Read the existing exam archive
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-          path: existing-archive
-
-      - name: Keep past papers and listening recordings
+      - name: Check the exported exam archive
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          from shutil import copy2
 
-          source = Path("existing-archive/library")
-          destination = Path("out/library")
+          archive = Path("out/library")
+          if list(archive.glob("cet[46]/*/answer.pdf")):
+              raise SystemExit("Unverified answer PDFs must stay out of the public archive")
           for level in ("cet4", "cet6"):
               for filename in ("test.pdf", "listening.mp3"):
-                  files = list((source / level).glob(f"20??_??_*/{filename}"))
-                  if not files:
+                  if not list((archive / level).glob(f"20??_??_*/{filename}")):
                       raise SystemExit(f"Existing archive missing {level}/{filename}")
-                  for file in files:
-                      target = destination / file.relative_to(source)
-                      target.parent.mkdir(parents=True, exist_ok=True)
-                      copy2(file, target)
           PY
 
       - name: Deploy to GitHub Pages
