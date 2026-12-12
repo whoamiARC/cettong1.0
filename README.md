@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.cettong.cn/"><img src="./docs/cettong-koi-day.png" width="100%" alt="CET通 1.0 · 四六级真题索引。白底黑字，像素锦鲤从展开的书页间游出。"></a>
+  <a href="https://www.cettong.cn/"><img src="./docs/cettong-flame-book.png" width="100%" alt="CET通 1.0 · 四六级真题索引。橙红色像素火焰从展开的书页间升起，焰心里藏着一尾白鱼。"></a>
 </p>
 
 <div align="center">
