@@ -1,152 +1,74 @@
-# CET通 (cettong.cn)
+<p align="center">
+  <a href="https://www.cettong.cn/"><img src="./docs/cettong-banner.png" width="100%" alt="CET通 1.0 · 四六级真题索引。夜读图书馆里，戴着耳机的小猫从索引盒里抽出一张卡片。"></a>
+</p>
 
-> 一个完全免费、开源的四六级英语考试复习网站
-> 海量真题 · 模拟考试 · 智能错题本 · 一次过四六级
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+**找回上次练的那一套，从年份、月份和套次开始。**
 
-🌐 官网：<https://cettong.cn>
+[访问 CET通](https://www.cettong.cn/)　·　[本地运行](#本地运行)　·　[内容与授权](./COPYRIGHT.md)　·　[反馈问题](https://github.com/whoamiARC/cettong1.0/issues)　·　[Star History](#star-history)
 
-## ✨ 特色
+[![Source code MIT](https://img.shields.io/badge/Code-MIT-123168?style=flat-square)](./LICENSE)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-123168?style=flat-square&logo=nextdotjs&logoColor=ffffff)](./package.json)
+[![React 19](https://img.shields.io/badge/React-19-123168?style=flat-square&logo=react&logoColor=7ddaff)](./package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-123168?style=flat-square&logo=typescript&logoColor=ffffff)](./tsconfig.json)
+[![GitHub Stars](https://img.shields.io/github/stars/whoamiARC/cettong1.0?label=Stars&style=flat-square&color=ffca32&labelColor=123168)](https://github.com/whoamiARC/cettong1.0/stargazers)
 
-- 📚 **覆盖 CET-4 / CET-6 双级别**：听力 / 阅读 / 翻译 / 写作 / 词汇 5 大模块
-- 🎯 **历年真题 + 模拟题**：2010-2025 完整题库
-- 🧠 **智能错题本**：自动归类，薄弱点精准突破
-- 📊 **真实考场模拟**：估分准确
-- 💻 **全平台响应式**：手机 / 平板 / 电脑都能用
-- 🆓 **永久免费**：所有功能对所有用户开放，**无套路、无广告、无会员**
+</div>
 
-## 🛠 技术栈
+## CET通 1.0
 
-- **框架**：[Next.js 16](https://nextjs.org) (App Router) + React 19
-- **样式**：TailwindCSS 4
-- **数据库**：SQLite / libSQL (Turso) via [Prisma 7](https://prisma.io)
-- **鉴权**：JWT (HTTP-Only Cookie)
-- **部署**：[Vercel](https://vercel.com) (全球 CDN + Edge)
+CET通是一个独立开发的大学英语四、六级备考工具。1.0 把每场考试整理成一张索引卡，按时间从近到远排列。比如想接着练「2025 年 6 月四级第 2 套」，先选四级，再找到对应年份和套次，就能回到同一页。
 
-## 🚀 快速开始
+| 找到场次 | 进入练习 | 回来复盘 |
+| --- | --- | --- |
+| 四级、六级分开浏览，按年份分组，月份和套次一目了然。 | 在同一页查看试卷信息，有配套音频时可用浏览器播放器练听力。 | 每套都有独立页面，可以存进浏览器书签。有解析的场次可在原页核对。 |
 
-### 本地开发
+> **关于使用范围**　本项目由社区独立维护，与考试主办方无隶属关系。MIT 许可适用于项目自有源代码。试卷、答案解析和录音等资料的使用权需另行核实，详见[内容与授权](./COPYRIGHT.md)。
 
-```bash
-# 1. 克隆仓库
-git clone https://github.com/whoamiARC/cet-website.git
-cd cet-website
+## 本地运行
 
-# 2. 安装依赖
-npm install
+使用 Node.js 24 和 npm。下面的命令适合只研究页面、索引和交互的开发者，会跳过试卷、音频目录和第三方资料同步脚本。
 
-# 3. 配置环境变量
-cp .env.example .env
-# 编辑 .env，至少设置 JWT_SECRET
-
-# 4. 初始化数据库 + 种子数据
-npx prisma migrate dev
-npx prisma db seed
-
-# 5. 启动开发服务器
+```sh
+git clone --filter=blob:none --depth 1 --no-checkout https://github.com/whoamiARC/cettong1.0.git
+cd cettong1.0
+git sparse-checkout set --no-cone '/*' '!/public/library/' '!/scripts/sync-from-wehuster.ts'
+git checkout master
+npm ci
 npm run dev
 ```
 
-打开 <http://localhost:3000> 访问。
+打开 [localhost:3000](http://localhost:3000)。本地开发无需数据库或账号。精简检出仍会显示场次列表，未提供对应文件的试卷和音频链接无法打开。测试这些交互时，请使用自制样例或已获得相应许可的文件。
 
-### 管理员注册
+<details>
+<summary><strong>从索引到页面，代码在哪里？</strong></summary>
 
-注册时使用 `.env` 中 `ADMIN_OPEN_CODE` 配置的万能验证码（默认 `888888`），可注册为管理员账号。
+| 想修改的部分 | 入口 |
+| --- | --- |
+| 场次编号、排序、按年份分组 | [src/lib/library.ts](./src/lib/library.ts) |
+| 四级与六级的列表和详情路由 | [src/app/library](./src/app/library) |
+| 试卷、音频和答案区域 | [src/components/exam-detail.tsx](./src/components/exam-detail.tsx) |
+| 配色与响应式样式 | [src/app/globals.css](./src/app/globals.css) |
+| 静态导出配置 | [next.config.ts](./next.config.ts) |
 
-## 📦 部署
+执行 `npm run build` 生成静态页面，输出目录为 `out/`。Next.js 会复制 `public/` 下的文件。公开部署前请核对输出目录的内容、站点域名和联系方式。仓库原有的 Pages 工作流还会检查资料完整性，精简检出仅用于本地开发和构建。
 
-完整部署文档：
+</details>
 
-- [DEPLOYMENT.md](./DEPLOYMENT.md) — 方案对比与原理
-- [DEPLOY_CHECKLIST.md](./DEPLOY_CHECKLIST.md) — 一步一步照着做
+## 参与改进
 
-**简要流程**：Vercel（部署）+ Turso（数据库）+ 域名（cettong.cn）= **0 月费**
+发现套次标错或页面显示异常，可以[提交 Issue](https://github.com/whoamiARC/cettong1.0/issues/new)。写明考试级别、年月、套次和复现步骤即可。欢迎改进索引、无障碍体验和手机布局，请勿上传整卷、解析扫描件或录音。
 
-## 💖 支持作者
+版权问题请通过[专用反馈说明](./COPYRIGHT.md#权利反馈)私下联系维护者，避免在公开 Issue 中暴露个人信息。
 
-这是一个 **完全免费** 的开源项目，**不强制打赏、不与功能挂钩**。
+## Star History
 
-如果觉得有帮助，可以：
+<a href="https://www.star-history.com/#whoamiARC/cettong1.0&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=whoamiARC/cettong1.0&amp;type=Date&amp;theme=dark">
+    <img width="100%" src="https://api.star-history.com/svg?repos=whoamiARC/cettong1.0&amp;type=Date" alt="CET通 1.0 在 GitHub 上的 Star 历史曲线">
+  </picture>
+</a>
 
-- ☕ [请我喝杯咖啡](./public/donate/)（微信/支付宝扫码）
-- ⭐ 给项目点个 Star
-- 🐛 提 Issue / 提交 PR
-- 📢 推荐给身边的同学
-
-你的支持是我持续更新的最大动力 ❤️
-
-## 🗂 项目结构
-
-```
-cet-website/
-├── prisma/                  # 数据库 schema 与迁移
-│   ├── schema.prisma        # 数据模型
-│   ├── migrations/          # 迁移历史
-│   └── seed.ts              # 种子数据（题库分类、会员套餐）
-├── public/
-│   ├── donate/              # 收款码图片（自己上传）
-│   ├── favicon.svg          # 站点图标
-│   └── og-image.png         # 社交分享预览图
-├── src/
-│   ├── app/                 # Next.js App Router
-│   │   ├── api/             # API 路由
-│   │   ├── admin/           # 管理后台（鉴权保护）
-│   │   ├── about/           # 关于我们
-│   │   ├── contact/         # 联系客服
-│   │   ├── dashboard/       # 用户中心
-│   │   ├── exam/            # 模拟考试
-│   │   ├── faq/             # 常见问题
-│   │   ├── library/         # 真题库
-│   │   ├── login/           # 登录
-│   │   ├── practice/        # 题库练习
-│   │   ├── privacy/         # 隐私政策
-│   │   ├── register/        # 注册
-│   │   ├── support/         # 支持作者（打赏）
-│   │   ├── terms/           # 服务条款
-│   │   └── wrong/           # 错题本
-│   ├── components/          # 通用组件
-│   ├── hooks/               # React hooks
-│   ├── lib/                 # 业务工具
-│   │   ├── prisma.ts        # Prisma client 单例
-│   │   ├── auth.ts          # JWT 鉴权
-│   │   ├── sms.ts           # 短信服务（mock）
-│   │   └── utils.ts
-│   └── generated/prisma/    # Prisma 生成的客户端（自动生成）
-├── next.config.ts
-├── vercel.json              # Vercel 部署配置
-├── tailwind.config.ts
-├── tsconfig.json
-└── package.json
-```
-
-## 🤝 贡献
-
-欢迎各种形式的贡献：
-
-- 🐛 报告 Bug / 提出功能建议 → [Issues](../../issues)
-- 🔧 提交代码 → [Pull Requests](../../pulls)
-- 📝 完善文档
-- 🎨 设计改进
-- ➕ 补充真题
-
-## 📄 License
-
-源代码遵循 [MIT](./LICENSE) 协议 —— 你可以自由使用、修改、分发。
-
-平台内容（题目、解析、音频）仅供个人学习，请勿用于商业用途或大规模传播。
-
-## 🙏 致谢
-
-- [Next.js](https://nextjs.org) - 强大的 React 框架
-- [Vercel](https://vercel.com) - 部署平台
-- [Turso](https://turso.com) - 边缘 SQLite 数据库
-- [Prisma](https://prisma.io) - 类型安全的 ORM
-- [Tailwind CSS](https://tailwindcss.com) - CSS 框架
-- [lucide](https://lucide.dev) - 图标库
-
----
-
-**让每一位四六级考生都能一次过线** 🎓
+<p align="center">如果这套索引帮你省下了找题的时间，欢迎给 CET通 点一颗 ⭐</p>
