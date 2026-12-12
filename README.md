@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.cettong.cn/"><img src="./docs/cettong-dawn.png" width="100%" alt="CET通 1.0 · 四六级真题索引。晨光穿过图书馆的拱门，学生眺望云海和群山。"></a>
+  <a href="https://www.cettong.cn/"><img src="./docs/cettong-koi-day.png" width="100%" alt="CET通 1.0 · 四六级真题索引。白底黑字，像素锦鲤从展开的书页间游出。"></a>
 </p>
 
 <div align="center">
