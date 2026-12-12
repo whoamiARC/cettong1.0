@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.cettong.cn/"><img src="./docs/cettong-banner.png" width="100%" alt="CET通 1.0 · 四六级真题索引。夜读图书馆里，戴着耳机的小猫从索引盒里抽出一张卡片。"></a>
+  <a href="https://www.cettong.cn/"><img src="./docs/cettong-index.png" width="100%" alt="CET通 1.0 · 四六级真题索引，蓝金色索引卡依次展开"></a>
 </p>
 
 <div align="center">
