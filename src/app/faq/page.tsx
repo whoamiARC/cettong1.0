@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { APP_NAME } from "@/lib/const";
 
@@ -28,8 +29,6 @@ const FAQS = [
     cat: "其他问题",
     items: [
       { q: "可以商用吗？", a: "本项目代码遵循 MIT 协议可自由使用，但平台内容仅供个人学习参考，请勿用于商业用途或大规模传播。" },
-      { q: "如何联系站长？", a: "添加微信 coscoscosx，或发邮件至 hushuhushuyuyu@gmail.com。" },
-      { q: "网站源码可以看吗？", a: "可以，完全开源。GitHub 主页：https://github.com/whoamiARC，欢迎 Star ⭐" },
     ],
   },
 ];
@@ -40,7 +39,6 @@ export default function FaqPage() {
       <div className="container mx-auto max-w-3xl px-4">
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-4xl font-bold mb-3">常见问题</h1>
-          <p className="text-muted">找不到答案？联系微信：coscoscosx</p>
         </div>
 
         {FAQS.map((cat, i) => (
@@ -64,12 +62,8 @@ export default function FaqPage() {
         ))}
 
         <div className="mt-12 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950/30 dark:to-purple-950/30 rounded-2xl p-8 text-center">
-          <h3 className="text-xl font-bold mb-2">还有其他问题？</h3>
-          <p className="text-muted mb-4">添加微信，1对1 解答</p>
-          <div className="inline-block px-6 py-3 bg-white dark:bg-slate-800 rounded-xl border-2 border-primary">
-            <p className="text-xs text-muted">联系微信</p>
-            <p className="text-lg font-bold text-primary">coscoscosx</p>
-          </div>
+          <h3 className="text-xl font-bold mb-2">下载或播放遇到问题？</h3>
+          <Link href="/contact" className="text-primary hover:underline">查看使用帮助</Link>
         </div>
       </div>
     </div>

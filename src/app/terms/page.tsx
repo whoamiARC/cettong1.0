@@ -7,7 +7,7 @@ export default function TermsPage() {
     <div className="animate-fade-in py-12">
       <div className="container mx-auto max-w-3xl px-4 prose prose-slate">
         <h1 className="text-3xl font-bold mb-6">服务条款</h1>
-        <p className="text-muted text-sm mb-6">最后更新：2026 年 6 月 6 日</p>
+        <p className="text-muted text-sm mb-6">最后更新：2026 年 12 月 15 日</p>
 
         <h2 className="text-xl font-bold mt-8 mb-3">1. 服务说明</h2>
         <p className="text-muted leading-relaxed">
@@ -49,11 +49,6 @@ export default function TermsPage() {
         <h2 className="text-xl font-bold mt-8 mb-3">6. 条款修改</h2>
         <p className="text-muted leading-relaxed">
           本平台有权根据需要修改本条款，修改后将在平台公布。继续使用本平台即视为接受修改后的条款。
-        </p>
-
-        <h2 className="text-xl font-bold mt-8 mb-3">7. 联系方式</h2>
-        <p className="text-muted leading-relaxed">
-          如有疑问请联系微信：coscoscosx，或发邮件至 hushuhushuyuyu@gmail.com。
         </p>
       </div>
     </div>
