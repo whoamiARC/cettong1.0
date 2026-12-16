@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { APP_NAME } from "@/lib/const";
+import { QQGroup } from "@/components/qq-group";
 
 export function Footer() {
   return (
@@ -28,6 +29,9 @@ export function Footer() {
               <li><Link href="/privacy" className="hover:text-foreground">隐私政策</Link></li>
             </ul>
           </div>
+        </div>
+        <div className="mb-6">
+          <QQGroup />
         </div>
         <div className="pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-muted">
           <p>© {new Date().getFullYear()} {APP_NAME}. All rights reserved.</p>

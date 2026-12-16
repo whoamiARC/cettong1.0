@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { QQGroup } from "@/components/qq-group";
 
 export const metadata = { title: "使用帮助" };
 
@@ -19,6 +20,10 @@ export default function HelpPage() {
             <h2 className="font-semibold mb-2">听力播放不流畅怎么办？</h2>
             <p className="text-muted leading-relaxed">在试卷详情页找到听力音频，点击「下载 MP3」，保存后用本地播放器收听。</p>
           </section>
+          <div className="rounded-xl bg-primary-soft p-4 text-center">
+            <QQGroup />
+            <p className="mt-1 text-sm text-muted">在 QQ 中搜索群号，和同学一起交流备考经验。</p>
+          </div>
           <div className="flex flex-wrap gap-5 border-t border-border pt-5 text-sm text-primary">
             <Link href="/faq" className="hover:underline">常见问题</Link>
             <Link href="/privacy" className="hover:underline">隐私政策</Link>

@@ -1,4 +1,5 @@
 import { ExamPackCard } from "@/components/exam-pack-card";
+import { QQGroup } from "@/components/qq-group";
 import Link from "next/link";
 import {
   BookOpen,
@@ -93,7 +94,8 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal delay={4}>
-            <p className="home-intro-note text-sm text-muted">
+            <QQGroup />
+            <p className="home-intro-note mt-2 text-sm text-muted">
               自建开源项目 · 纯静态站 · 部署在 GitHub Pages
             </p>
           </Reveal>
